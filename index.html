@@ -1,0 +1,785 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#581d32">
+<title>Partner Forever | Find Your Forever</title>
+
+<style>
+:root {
+  --wine:#581d32;
+  --wine2:#762b45;
+  --gold:#c99b55;
+  --cream:#faf6f0;
+  --paper:#fffdf9;
+  --ink:#30252a;
+  --muted:#83777b;
+  --line:#eadfdc;
+  --green:#527b62;
+  --shadow:0 12px 35px rgba(61,25,39,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.hidden{display:none!important}
+.container{width:min(1180px,92%);margin:auto}
+header{
+  position:sticky;top:0;z-index:20;background:#fffdf9;
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  min-height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:18px;
+}
+.logo{
+  font-family:Georgia,serif;font-size:27px;font-weight:bold;
+  color:var(--wine);letter-spacing:-1px;
+}
+.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:22px;align-items:center}
+.navlinks button{
+  border:0;background:none;color:var(--ink);font-weight:600;
+}
+.navlinks button:hover{color:var(--gold)}
+.btn{
+  border:0;border-radius:9px;padding:12px 19px;
+  background:var(--wine);color:white;font-weight:700;
+  transition:.2s;
+}
+.btn:hover{background:var(--wine2);transform:translateY(-1px)}
+.btn.gold{background:var(--gold);color:#2e1d16}
+.btn.outline{background:transparent;border:1px solid var(--wine);color:var(--wine)}
+.btn.light{background:#f4e9e5;color:var(--wine)}
+.btn.small{padding:8px 12px;font-size:13px}
+.hero{
+  background:linear-gradient(115deg,rgba(55,17,33,.96),rgba(105,40,62,.88)),
+  radial-gradient(circle at 80% 20%,#b88959,transparent 40%);
+  color:white;padding:85px 0 78px;overflow:hidden;
+}
+.hero-inner{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.eyebrow{
+  color:#e8c78e;text-transform:uppercase;letter-spacing:3px;
+  font-size:12px;font-weight:bold;
+}
+.hero h1{
+  font-family:Georgia,serif;font-size:clamp(42px,6vw,68px);
+  line-height:1.08;margin:18px 0;
+}
+.hero h1 em{color:#e7c68c;font-weight:normal}
+.hero p{color:#f0e4e5;line-height:1.8;max-width:600px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.hero-art{
+  min-height:310px;border:1px solid rgba(255,255,255,.22);
+  border-radius:28px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+  position:relative;
+}
+.hero-art .heart{font-size:100px;color:#e7c68c}
+.hero-art .orbit{
+  position:absolute;width:230px;height:230px;border:1px solid rgba(231,198,140,.4);
+  border-radius:50%;
+}
+.hero-art .orbit:before,.hero-art .orbit:after{
+  content:"";position:absolute;width:12px;height:12px;background:var(--gold);
+  border-radius:50%;
+}
+.hero-art .orbit:before{top:20px;left:35px}
+.hero-art .orbit:after{bottom:30px;right:20px}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  margin-top:-30px;position:relative;
+}
+.stat{
+  background:white;padding:22px;border-radius:14px;
+  box-shadow:var(--shadow);text-align:center;
+}
+.stat strong{display:block;font-family:Georgia,serif;font-size:27px;color:var(--wine)}
+.stat span{font-size:13px;color:var(--muted)}
+section{padding:65px 0}
+.section-title{text-align:center;margin-bottom:32px}
+.section-title h2{
+  font-family:Georgia,serif;color:var(--wine);
+  font-size:35px;margin:0 0 10px;
+}
+.section-title p{color:var(--muted);margin:0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{
+  background:white;padding:27px;border-radius:15px;
+  border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.feature-icon{font-size:30px}
+.feature h3{color:var(--wine);font-family:Georgia,serif}
+.feature p{color:var(--muted);line-height:1.7;font-size:14px}
+.creator-banner{
+  background:#f0e4d5;border:1px solid #e4d0b4;border-radius:18px;
+  padding:25px;text-align:center;margin:25px auto;
+}
+.creator-banner strong{color:var(--wine);font-family:Georgia,serif;font-size:23px}
+.creator-banner p{color:#6c5558;margin:8px 0 0}
+footer{background:#321522;color:#f7e9e8;padding:40px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
+footer .logo{color:white}
+footer p,footer small{color:#d5c2c5;line-height:1.7}
+footer h4{color:#e8c78e}
+.footer-bottom{
+  border-top:1px solid #65404e;margin-top:28px;padding-top:18px;
+  display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
+  color:#cdb9bd;font-size:13px;
+}
+.creator-credit{color:#e8c78e!important;font-weight:bold}
+.panel{padding:35px 0;min-height:70vh}
+.panel-heading{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;flex-wrap:wrap;margin-bottom:25px;
+}
+.panel-heading h1{font-family:Georgia,serif;color:var(--wine);margin:0}
+.dashboard-grid{display:grid;grid-template-columns:235px 1fr;gap:24px}
+.sidebar,.content-card,.form-card{
+  background:white;border:1px solid var(--line);border-radius:15px;
+  box-shadow:var(--shadow);
+}
+.sidebar{padding:17px;height:max-content}
+.sidebar button{
+  width:100%;text-align:left;padding:13px;border:0;
+  background:transparent;border-radius:8px;color:var(--ink);
+  font-weight:600;margin:2px 0;
+}
+.sidebar button.active,.sidebar button:hover{background:#f5e9e9;color:var(--wine)}
+.content-card{padding:24px;min-width:0}
+.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.profile-card{
+  border:1px solid var(--line);border-radius:13px;overflow:hidden;background:white;
+}
+.avatar{
+  height:145px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#f2e0d7,#ead1c6);
+  color:var(--wine);font-size:56px;
+}
+.profile-body{padding:15px}
+.profile-body h3{margin:0 0 6px;color:var(--wine);font-family:Georgia,serif}
+.profile-body p{font-size:13px;color:var(--muted);line-height:1.6;margin:6px 0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tag{
+  background:#f7eeee;color:var(--wine);padding:5px 8px;
+  border-radius:20px;font-size:11px;
+}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.form-card{padding:25px;max-width:850px;margin:auto}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:bold;color:#59474c}
+.field input,.field select,.field textarea,.filter-input{
+  border:1px solid #dfd3d2;border-radius:8px;padding:12px;
+  background:#fffdfb;color:var(--ink);width:100%;outline:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--gold);box-shadow:0 0 0 3px #c99b5520;
+}
+.field textarea{min-height:100px;resize:vertical}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.5}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.empty{
+  text-align:center;padding:45px 15px;color:var(--muted);
+  background:#fcf8f4;border-radius:12px;
+}
+.empty strong{display:block;color:var(--wine);font-size:18px;margin-bottom:8px}
+.notice{
+  padding:13px 15px;background:#f8f0e4;border:1px solid #ead8b8;
+  border-radius:9px;color:#735b35;font-size:13px;line-height:1.6;
+}
+.modal{
+  position:fixed;inset:0;background:#160b10b8;z-index:50;
+  display:flex;align-items:center;justify-content:center;padding:18px;
+}
+.modal-box{
+  background:white;border-radius:16px;padding:25px;width:min(550px,100%);
+  max-height:90vh;overflow:auto;box-shadow:0 20px 60px #0004;
+}
+.modal-box h2{font-family:Georgia,serif;color:var(--wine)}
+.modal-close{float:right;border:0;background:#f4e9e9;border-radius:50%;width:32px;height:32px}
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:#30252a;color:white;padding:12px 18px;border-radius:9px;
+  z-index:100;box-shadow:var(--shadow);font-size:14px;
+}
+@media(max-width:850px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-art{min-height:210px}
+  .features{grid-template-columns:1fr 1fr}
+  .profile-grid{grid-template-columns:1fr 1fr}
+  .dashboard-grid{grid-template-columns:1fr}
+  .sidebar{display:grid;grid-template-columns:repeat(3,1fr)}
+  .sidebar button{text-align:center;font-size:12px}
+}
+@media(max-width:580px){
+  .nav{padding:12px 0;align-items:flex-start;flex-direction:column}
+  .navlinks{width:100%;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .navlinks button{font-size:12px;padding:5px}
+  .hero{padding:55px 0}
+  .stats{grid-template-columns:1fr;margin-top:15px}
+  .features,.profile-grid,.form-grid,.filters,.footer-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .section-title h2{font-size:29px}
+  .content-card{padding:15px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#" onclick="showHome()">Partner <span>Forever.</span></a>
+    <nav class="navlinks">
+      <button onclick="showHome()">Home</button>
+      <button onclick="showFeatures()">Features</button>
+      <button onclick="openRegister()">Create Profile</button>
+      <button onclick="openLogin()">My Account</button>
+      <button class="btn small" onclick="openRegister()">Get Started</button>
+    </nav>
+  </div>
+</header>
+
+<main id="homePage">
+  <div class="hero">
+    <div class="container hero-inner">
+      <div>
+        <div class="eyebrow">A thoughtful way to meet</div>
+        <h1>Where two stories<br>find <em>one future.</em></h1>
+        <p>
+          Partner Forever is a matrimonial profile discovery prototype
+          designed to help adults present their values, interests and
+          preferences while exploring meaningful connections.
+        </p>
+        <div class="hero-actions">
+          <button class="btn gold" onclick="openRegister()">Create Your Profile</button>
+          <button class="btn outline" style="color:white;border-color:#e8c78e" onclick="openLogin()">Explore Dashboard</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="orbit"></div>
+        <div class="heart">♥</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container stats">
+    <div class="stat"><strong>Meaningful</strong><span>Profiles that tell your story</span></div>
+    <div class="stat"><strong>Personal</strong><span>Preferences that matter</span></div>
+    <div class="stat"><strong>Thoughtful</strong><span>Discover at your own pace</span></div>
+  </div>
+
+  <section id="featuresSection">
+    <div class="container">
+      <div class="section-title">
+        <h2>A better way to begin</h2>
+        <p>Simple tools to organise your matrimonial journey.</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">♡</div>
+          <h3>Your Story</h3>
+          <p>Create a profile with your education, profession, interests and family background.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">⌕</div>
+          <h3>Discover Profiles</h3>
+          <p>Explore sample profiles and filter them by selected preferences.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">✧</div>
+          <h3>Shortlist</h3>
+          <p>Save profiles to your shortlist so you can revisit them later.</p>
+        </div>
+      </div>
+      <div class="creator-banner">
+        <div class="eyebrow" style="color:#98713e">An independent creation</div>
+        <strong>Created &amp; Developed by Dibyendu</strong>
+        <p>Founder and creator of Partner Forever.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="appPage" class="hidden">
+  <div class="container panel">
+    <div class="panel-heading">
+      <div>
+        <div class="eyebrow" style="color:var(--gold)">Partner Forever</div>
+        <h1 id="pageHeading">Your Dashboard</h1>
+      </div>
+      <button class="btn outline small" onclick="logout()">Log Out</button>
+    </div>
+    <div class="dashboard-grid">
+      <aside class="sidebar">
+        <button class="active" data-page="dashboard" onclick="navigate('dashboard',this)">⌂ Dashboard</button>
+        <button data-page="discover" onclick="navigate('discover',this)">♡ Discover Profiles</button>
+        <button data-page="shortlist" onclick="navigate('shortlist',this)">☆ My Shortlist</button>
+        <button data-page="profile" onclick="navigate('profile',this)">♙ My Profile</button>
+        <button data-page="edit" onclick="navigate('edit',this)">✎ Edit Profile</button>
+      </aside>
+      <div class="content-card" id="appContent"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">Partner <span>Forever.</span></div>
+        <p>A thoughtful matrimonial profile discovery experience for adults.</p>
+        <p class="creator-credit">Created &amp; Developed by Dibyendu</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <p><a href="#" onclick="showHome()">Home</a></p>
+        <p><a href="#" onclick="openRegister()">Create Profile</a></p>
+        <p><a href="#" onclick="openLogin()">My Account</a></p>
+      </div>
+      <div>
+        <h4>Important information</h4>
+        <p>This demonstration stores information in this browser only. It is not a live matchmaking service.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Partner Forever. All rights reserved.</span>
+      <span>Made with care by Dibyendu.</span>
+    </div>
+  </div>
+</footer>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-box" id="modalContent"></div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const STORAGE = {
+  profiles:"partnerForeverProfiles",
+  own:"partnerForeverOwnProfile",
+  shortlist:"partnerForeverShortlist",
+  session:"partnerForeverSession"
+};
+
+const sampleProfiles = [
+  {
+    id:"sample1",name:"Ananya",age:26,gender:"Female",lookingFor:"Male",
+    city:"Kolkata",religion:"Hindu",education:"Master's Degree",
+    profession:"Software Engineer",height:"5 ft 4 in",
+    maritalStatus:"Never Married",
+    bio:"I enjoy reading, travelling and spending time with family. I value kindness, honesty and mutual respect.",
+    family:"A close-knit, supportive family.",
+    interests:"Reading, music, travel",preferredAge:"26-32"
+  },
+  {
+    id:"sample2",name:"Arjun",age:29,gender:"Male",lookingFor:"Female",
+    city:"Siliguri",religion:"Hindu",education:"Engineering",
+    profession:"Business Professional",height:"5 ft 9 in",
+    maritalStatus:"Never Married",
+    bio:"I appreciate meaningful conversations, nature and learning new things. Family and personal growth matter to me.",
+    family:"A supportive family with traditional and modern values.",
+    interests:"Photography, music, hiking",preferredAge:"24-29"
+  },
+  {
+    id:"sample3",name:"Moumita",age:27,gender:"Female",lookingFor:"Male",
+    city:"Howrah",religion:"Hindu",education:"Bachelor's Degree",
+    profession:"Teacher",height:"5 ft 3 in",
+    maritalStatus:"Never Married",
+    bio:"I love literature, art and exploring new places. Looking for a respectful and understanding partnership.",
+    family:"A warm and encouraging family.",
+    interests:"Art, books, cooking",preferredAge:"27-33"
+  },
+  {
+    id:"sample4",name:"Rahul",age:30,gender:"Male",lookingFor:"Female",
+    city:"Kolkata",religion:"Other",education:"MBA",
+    profession:"Finance Professional",height:"5 ft 10 in",
+    maritalStatus:"Never Married",
+    bio:"I believe a strong relationship is built on trust, communication and shared values.",
+    family:"A friendly family that values education.",
+    interests:"Football, travel, food",preferredAge:"25-30"
+  },
+  {
+    id:"sample5",name:"Sohini",age:25,gender:"Female",lookingFor:"Male",
+    city:"Durgapur",religion:"Hindu",education:"Master's Degree",
+    profession:"Doctor",height:"5 ft 5 in",
+    maritalStatus:"Never Married",
+    bio:"I enjoy helping people, spending time with loved ones and discovering new interests.",
+    family:"A caring and supportive family.",
+    interests:"Music, books, fitness",preferredAge:"25-31"
+  },
+  {
+    id:"sample6",name:"Sourav",age:31,gender:"Male",lookingFor:"Female",
+    city:"Bardhaman",religion:"Hindu",education:"Postgraduate",
+    profession:"Entrepreneur",height:"5 ft 8 in",
+    maritalStatus:"Never Married",
+    bio:"Curious by nature, I enjoy building things and spending time outdoors.",
+    family:"A close family with a positive outlook.",
+    interests:"Business, travel, cricket",preferredAge:"26-31"
+  }
+];
+
+let profiles = read(STORAGE.profiles, sampleProfiles);
+let shortlist = read(STORAGE.shortlist, []);
+let ownProfile = read(STORAGE.own, null);
+let currentPage = "dashboard";
+
+function read(key,fallback){
+  try{
+    const value=localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  }catch(e){return fallback;}
+}
+function save(){
+  localStorage.setItem(STORAGE.profiles,JSON.stringify(profiles));
+  localStorage.setItem(STORAGE.shortlist,JSON.stringify(shortlist));
+  localStorage.setItem(STORAGE.own,JSON.stringify(ownProfile));
+}
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+function toast(message){
+  const el=document.getElementById("toast");
+  el.textContent=message;
+  el.classList.remove("hidden");
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>el.classList.add("hidden"),2600);
+}
+function showHome(){
+  document.getElementById("homePage").classList.remove("hidden");
+  document.getElementById("appPage").classList.add("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function showFeatures(){
+  showHome();
+  document.getElementById("featuresSection").scrollIntoView({behavior:"smooth"});
+}
+function openModal(html){
+  document.getElementById("modalContent").innerHTML=html;
+  document.getElementById("modal").classList.remove("hidden");
+}
+function closeModal(){
+  document.getElementById("modal").classList.add("hidden");
+}
+document.getElementById("modal").addEventListener("click",e=>{
+  if(e.target.id==="modal")closeModal();
+});
+
+function openRegister(){
+  openModal(`
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h2>Create Your Adult Profile</h2>
+    <p style="color:var(--muted);line-height:1.6">This demonstration is strictly for adults aged 18 and above.</p>
+    <form onsubmit="register(event)">
+      <div class="field">
+        <label>Your full name</label>
+        <input name="name" required maxlength="60" placeholder="Enter your name">
+      </div><br>
+      <div class="field">
+        <label>Your age</label>
+        <input name="age" type="number" min="18" max="100" required placeholder="18 or above">
+      </div><br>
+      <div class="checkline">
+        <input type="checkbox" name="adult" required>
+        <span>I confirm that I am at least 18 years old.</span>
+      </div><br>
+      <div class="checkline">
+        <input type="checkbox" name="terms" required>
+        <span>I agree to use this demonstration responsibly and understand its local-storage limitations.</span>
+      </div><br>
+      <button class="btn" type="submit" style="width:100%">Continue</button>
+    </form>
+  `);
+}
+function register(event){
+  event.preventDefault();
+  const form=new FormData(event.target);
+  const age=Number(form.get("age"));
+  if(age<18){
+    toast("This platform is only for adults aged 18 or above.");
+    return;
+  }
+  const name=String(form.get("name")||"").trim();
+  if(!name){toast("Please enter your name.");return;}
+  sessionStorage.setItem(STORAGE.session,"active");
+  if(!ownProfile){
+    ownProfile={
+      id:"own-"+Date.now(),name,age,gender:"",lookingFor:"",
+      city:"",religion:"",education:"",profession:"",height:"",
+      maritalStatus:"Never Married",bio:"",family:"",interests:"",
+      preferredAge:""
+    };
+    save();
+  }else{
+    ownProfile.name=name;
+    ownProfile.age=age;
+    save();
+  }
+  closeModal();
+  openApp();
+  navigate("edit");
+}
+function openLogin(){
+  if(ownProfile){
+    openApp();
+    return;
+  }
+  openModal(`
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h2>Welcome to Partner Forever</h2>
+    <p style="color:var(--muted);line-height:1.6">This demo saves your profile in the current browser. Create a profile to get started.</p>
+    <button class="btn" style="width:100%" onclick="closeModal();openRegister()">Create My Profile</button>
+  `);
+}
+function openApp(){
+  document.getElementById("homePage").classList.add("hidden");
+  document.getElementById("appPage").classList.remove("hidden");
+  navigate(currentPage);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function logout(){
+  sessionStorage.removeItem(STORAGE.session);
+  showHome();
+  toast("You have left your dashboard.");
+}
+function navigate(page,button){
+  currentPage=page;
+  document.querySelectorAll(".sidebar button").forEach(b=>b.classList.remove("active"));
+  const active=document.querySelector(`[data-page="${page}"]`);
+  if(active)active.classList.add("active");
+  const headings={
+    dashboard:"Your Dashboard",
+    discover:"Discover Profiles",
+    shortlist:"My Shortlist",
+    profile:"My Profile",
+    edit:"Edit Your Profile"
+  };
+  document.getElementById("pageHeading").textContent=headings[page]||"Dashboard";
+  const content=document.getElementById("appContent");
+  if(page==="dashboard")renderDashboard(content);
+  if(page==="discover")renderDiscover(content);
+  if(page==="shortlist")renderShortlist(content);
+  if(page==="profile")renderMyProfile(content);
+  if(page==="edit")renderEdit(content);
+}
+function renderDashboard(el){
+  const total=profiles.filter(p=>p.id!==ownProfile?.id).length;
+  el.innerHTML=`
+    <h2 style="font-family:Georgia,serif;color:var(--wine)">Welcome${ownProfile?.name ? ", "+escapeHTML(ownProfile.name):""}!</h2>
+    <p style="color:var(--muted)">Your Partner Forever dashboard is ready.</p>
+    <div class="features" style="grid-template-columns:repeat(3,1fr);margin:22px 0">
+      <div class="feature"><div class="eyebrow" style="color:var(--gold)">Profiles</div><h2>${total}</h2><p>Available demo profiles</p></div>
+      <div class="feature"><div class="eyebrow" style="color:var(--gold)">Shortlist</div><h2>${shortlist.length}</h2><p>Saved profiles</p></div>
+      <div class="feature"><div class="eyebrow" style="color:var(--gold)">Your profile</div><h2>${ownProfile && ownProfile.city ? "Ready":"Pending"}</h2><p>Profile completion</p></div>
+    </div>
+    <div class="notice"><strong>Demo notice:</strong> Profiles shown here are sample data or data saved in this browser. They are not verified people and cannot contact one another through this prototype.</div>
+    <br>
+    <button class="btn" onclick="navigate('discover')">Explore Profiles</button>
+    <button class="btn outline" onclick="navigate('edit')">Complete My Profile</button>
+  `;
+}
+function profileCard(p){
+  const saved=shortlist.includes(p.id);
+  const initial=escapeHTML((p.name||"?").charAt(0).toUpperCase());
+  return `
+    <article class="profile-card">
+      <div class="avatar">${initial}</div>
+      <div class="profile-body">
+        <h3>${escapeHTML(p.name)}, ${escapeHTML(p.age)}</h3>
+        <p>⌖ ${escapeHTML(p.city||"Location not added")}</p>
+        <p>${escapeHTML(p.profession||"Profession not added")}</p>
+        <div class="tags">
+          ${p.education?`<span class="tag">${escapeHTML(p.education)}</span>`:""}
+          ${p.maritalStatus?`<span class="tag">${escapeHTML(p.maritalStatus)}</span>`:""}
+        </div>
+        <div class="actions">
+          <button class="btn small" onclick="viewProfile('${p.id}')">View Profile</button>
+          <button class="btn light small" onclick="toggleShortlist('${p.id}')">${saved?"★ Saved":"☆ Shortlist"}</button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+function renderDiscover(el){
+  const options=[...new Set(profiles.filter(p=>p.id!==ownProfile?.id).map(p=>p.city).filter(Boolean))];
+  el.innerHTML=`
+    <h2 style="font-family:Georgia,serif;color:var(--wine)">Find profiles to explore</h2>
+    <p style="color:var(--muted)">Use the filters to narrow down the sample profiles.</p>
+    <div class="filters">
+      <input class="filter-input" id="searchName" placeholder="Search name or profession" oninput="applyFilters()">
+      <select class="filter-input" id="filterCity" onchange="applyFilters()">
+        <option value="">All cities</option>${options.map(c=>`<option>${escapeHTML(c)}</option>`).join("")}
+      </select>
+      <select class="filter-input" id="filterGender" onchange="applyFilters()">
+        <option value="">All genders</option><option>Male</option><option>Female</option><option>Other</option>
+      </select>
+      <select class="filter-input" id="filterStatus" onchange="applyFilters()">
+        <option value="">All marital statuses</option><option>Never Married</option><option>Divorced</option><option>Widowed</option>
+      </select>
+    </div>
+    <div class="profile-grid" id="profileResults"></div>
+  `;
+  applyFilters();
+}
+function applyFilters(){
+  const results=document.getElementById("profileResults");
+  if(!results)return;
+  const name=(document.getElementById("searchName")?.value||"").toLowerCase();
+  const city=document.getElementById("filterCity")?.value||"";
+  const gender=document.getElementById("filterGender")?.value||"";
+  const status=document.getElementById("filterStatus")?.value||"";
+  const filtered=profiles.filter(p=>
+    p.id!==ownProfile?.id &&
+    (`${p.name} ${p.profession}`.toLowerCase().includes(name)) &&
+    (!city||p.city===city) &&
+    (!gender||p.gender===gender) &&
+    (!status||p.maritalStatus===status)
+  );
+  results.innerHTML=filtered.length
+    ?filtered.map(profileCard).join("")
+    :`<div class="empty" style="grid-column:1/-1"><strong>No profiles found</strong>Try changing your filters.</div>`;
+}
+function renderShortlist(el){
+  const saved=profiles.filter(p=>shortlist.includes(p.id));
+  el.innerHTML=`
+    <h2 style="font-family:Georgia,serif;color:var(--wine)">Your Shortlist</h2>
+    <p style="color:var(--muted)">Profiles you have saved in this browser.</p>
+    <div class="profile-grid">
+      ${saved.length?saved.map(profileCard).join(""):`<div class="empty" style="grid-column:1/-1"><strong>Your shortlist is empty</strong>Discover profiles and save the ones you want to revisit.</div>`}
+    </div>
+  `;
+}
+function toggleShortlist(id){
+  if(shortlist.includes(id)){
+    shortlist=shortlist.filter(x=>x!==id);
+    toast("Removed from shortlist.");
+  }else{
+    shortlist.push(id);
+    toast("Added to shortlist.");
+  }
+  save();
+  navigate(currentPage);
+}
+function viewProfile(id){
+  const p=profiles.find(x=>x.id===id);
+  if(!p)return;
+  openModal(`
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="avatar" style="border-radius:12px;height:110px;width:110px;margin-bottom:15px">${escapeHTML((p.name||"?").charAt(0).toUpperCase())}</div>
+    <h2>${escapeHTML(p.name)}, ${escapeHTML(p.age)}</h2>
+    <p><strong>Location:</strong> ${escapeHTML(p.city||"Not provided")}</p>
+    <p><strong>Education:</strong> ${escapeHTML(p.education||"Not provided")}</p>
+    <p><strong>Profession:</strong> ${escapeHTML(p.profession||"Not provided")}</p>
+    <p><strong>Height:</strong> ${escapeHTML(p.height||"Not provided")}</p>
+    <p><strong>Marital status:</strong> ${escapeHTML(p.maritalStatus||"Not provided")}</p>
+    <p><strong>Religion:</strong> ${escapeHTML(p.religion||"Not provided")}</p>
+    <p><strong>About:</strong><br>${escapeHTML(p.bio||"No introduction added.")}</p>
+    <p><strong>Family:</strong><br>${escapeHTML(p.family||"Not provided")}</p>
+    <p><strong>Interests:</strong> ${escapeHTML(p.interests||"Not provided")}</p>
+    <div class="notice">This is a demonstration profile. Information has not been independently verified.</div>
+    <br>
+    <button class="btn" onclick="toggleShortlist('${p.id}');closeModal()">Add / Remove Shortlist</button>
+  `);
+}
+function renderMyProfile(el){
+  if(!ownProfile){
+    el.innerHTML=`<div class="empty"><strong>No profile yet</strong>Create your profile to continue.</div>`;
+    return;
+  }
+  const p=ownProfile;
+  el.innerHTML=`
+    <h2 style="font-family:Georgia,serif;color:var(--wine)">${escapeHTML(p.name)}</h2>
+    <p style="color:var(--muted)">${escapeHTML(p.age)} years old</p>
+    <div class="notice">Your profile is stored in this browser only.</div><br>
+    <p><strong>Gender:</strong> ${escapeHTML(p.gender||"Not added")}</p>
+    <p><strong>Looking for:</strong> ${escapeHTML(p.lookingFor||"Not added")}</p>
+    <p><strong>City:</strong> ${escapeHTML(p.city||"Not added")}</p>
+    <p><strong>Religion:</strong> ${escapeHTML(p.religion||"Not added")}</p>
+    <p><strong>Education:</strong> ${escapeHTML(p.education||"Not added")}</p>
+    <p><strong>Profession:</strong> ${escapeHTML(p.profession||"Not added")}</p>
+    <p><strong>Height:</strong> ${escapeHTML(p.height||"Not added")}</p>
+    <p><strong>Marital status:</strong> ${escapeHTML(p.maritalStatus||"Not added")}</p>
+    <p><strong>About:</strong><br>${escapeHTML(p.bio||"Not added")}</p>
+    <p><strong>Family background:</strong><br>${escapeHTML(p.family||"Not added")}</p>
+    <p><strong>Interests:</strong> ${escapeHTML(p.interests||"Not added")}</p>
+    <button class="btn" onclick="navigate('edit')">Edit My Profile</button>
+  `;
+}
+function renderEdit(el){
+  if(!ownProfile){
+    el.innerHTML=`<div class="empty"><strong>Create your profile first</strong></div>`;
+    return;
+  }
+  const p=ownProfile;
+  const val=k=>escapeHTML(p[k]||"");
+  el.innerHTML=`
+    <h2 style="font-family:Georgia,serif;color:var(--wine)">Complete your profile</h2>
+    <p style="color:var(--muted)">Share only information you are comfortable including.</p>
+    <form onsubmit="saveProfile(event)">
+      <div class="form-grid">
+        <div class="field"><label>Full name</label><input name="name" required maxlength="60" value="${val("name")}"></div>
+        <div class="field"><label>Age (18+)</label><input name="age" type="number" min="18" max="100" required value="${val("age")}"></div>
+        <div class="field"><label>Gender</label>
+          <select name="gender"><option value="">Select</option>${["Male","Female","Other"].map(x=>`<option ${p.gender===x?"selected":""}>${x}</option>`).join("")}</select>
+        </div>
+        <div class="field"><label>Looking for</label>
+          <select name="lookingFor"><option value="">Select</option>${["Male","Female","Other"].map(x=>`<option ${p.lookingFor===x?"selected":""}>${x}</option>`).join("")}</select>
+        </div>
+        <div class="field"><label>City</label><input name="city" maxlength="70" value="${val("city")}" placeholder="Your city"></div>
+        <div class="field"><label>Religion / Community (optional)</label><input name="religion" maxlength="70" value="${val("religion")}"></div>
+        <div class="field"><label>Education</label><input name="education" maxlength="100" value="${val("education")}"></div>
+        <div class="field"><label>Profession</label><input name="profession" maxlength="100" value="${val("profession")}"></div>
+        <div class="field"><label>Height</label><input name="height" maxlength="30" value="${val("height")}" placeholder="e.g. 5 ft 6 in"></div>
+        <div class="field"><label>Marital status</label>
+          <select name="maritalStatus">
+            ${["Never Married","Divorced","Widowed"].map(x=>`<option ${p.maritalStatus===x?"selected":""}>${x}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field"><label>Preferred age range</label><input name="preferredAge" maxlength="30" value="${val("preferredAge")}" placeholder="e.g. 25-30"></div>
+        <div class="field"><label>Interests</label><input name="interests" maxlength="180" value="${val("interests")}" placeholder="Books, travel, music"></div>
+        <div class="field full"><label>About yourself</label><textarea name="bio" maxlength="700" placeholder="Write a short introduction">${val("bio")}</textarea></div>
+        <div class="field full"><label>Family background</label><textarea name="family" maxlength="500" placeholder="Share a little about your family">${val("family")}</textarea></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn" type="submit">Save Profile</button>
+        <button class="btn outline" type="button" onclick="navigate('profile')">Cancel</button>
+      </div>
+    </form>
+  `;
+}
+function saveProfile(event){
+  event.preventDefault();
+  const data=Object.fromEntries(new FormData(event.target).entries());
+  data.age=Number(data.age);
+  if(data.age<18){
+    toast("Profiles are only available to adults aged 18 or above.");
+    return;
+  }
+  data.id=ownProfile.id;
+  ownProfile=data;
+  const index=profiles.findIndex(p=>p.id===ownProfile.id);
+  if(index>=0)profiles[index]=ownProfile;
+  else profiles.push(ownProfile);
+  save();
+  toast("Your profile has been saved in this browser.");
+  navigate("profile");
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* Start on the home page. A saved profile can reopen its dashboard. */
+if(ownProfile && sessionStorage.getItem(STORAGE.session)==="active"){
+  openApp();
+}
+</script>
+</body>
+</html>
